@@ -95,6 +95,10 @@
         background: linear-gradient(135deg, #f87171, #ef4444);
         color: white;
       }
+      .resetBtn {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: black;
+      }
 
       button:hover {
         transform: scale(1.05);
@@ -245,6 +249,7 @@
         <button class="subtractBtn" onclick="subtractDonation()">
           ➖ Subtract
         </button>
+        <button onclick="resetDonations()" class="resetBtn">🔄 Reset</button>
       </div>
 
       <!-- LEADERBOARD -->
@@ -311,6 +316,16 @@
 
       function sortDonors() {
         donors.sort((a, b) => b.amount - a.amount);
+      }
+      function resetDonations() {
+        const confirmReset = confirm("Reset all donations?");
+
+        if (!confirmReset) return;
+
+        donors = [];
+        localStorage.removeItem("donors");
+
+        render();
       }
 
       function render() {
