@@ -318,9 +318,6 @@
         donors.sort((a, b) => b.amount - a.amount);
       }
       function resetDonations() {
-        const confirmReset = confirm("Reset all donations?");
-
-        if (!confirmReset) return;
 
         donors = [];
         localStorage.removeItem("donors");
